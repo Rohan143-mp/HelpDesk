@@ -1,0 +1,14 @@
+{
+  "name": "helpdesk-mern-support-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HelpDesk - Smart Support Ticket Management System (MERN Stack)",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "create-admin": "npm --prefix server run create-admin --",
+    "start": "npm --prefix server start"
+  }
+}
