@@ -174,7 +174,36 @@ Protected routes require `Authorization: Bearer <token>`. Base URL: `http://loca
 
 ---
 
-## 9. Testing
+## 9. Screenshots & Short Demonstration
+
+### User Workflow
+
+**1. User Dashboard after registration (empty state & welcome toast)**
+![User Dashboard after signup](Screenshots/1.png)
+
+**2. Create Support Ticket (`/tickets/new`)**
+![Create Support Ticket page](Screenshots/2.png)
+
+**3. Ticket Detail & Activity Timeline (`#HD-1001`)**
+![Ticket detail and activity timeline](Screenshots/3.png)
+
+**4. User Dashboard updated live with the new ticket**
+![User Dashboard with live ticket data](Screenshots/4.png)
+
+### Admin & Agent Workflow
+
+**5. Admin Analytics Dashboard (`/admin`)**
+![Admin Analytics Dashboard](Screenshots/admin%201.png)
+
+**6. Users & Support Agents Management (`/admin/users`)**
+![Users and Support Agents management](Screenshots/admin%202.png)
+
+**7. Agent Queue Dashboard (`/agent`)**
+![Agent Queue Dashboard](Screenshots/admin%203.png)
+
+---
+
+## 10. Testing
 
 Run the automated backend API & RBAC test suite (uses an isolated in-memory MongoDB instance, never touching Atlas):
 
@@ -186,7 +215,30 @@ npm test
 
 ---
 
-## 10. Known Limitations & Future Improvements
+## 11. AI Development Experience (Code0)
+
+> **To fill in before submission:** Update each item below with notes from your actual sessions using the Code0 VS Code extension.
+
+**Overview:** *Describe briefly how you used Code0 alongside your own review and verification (what helped most, what you adjusted manually).*
+
+Suggested tasks to log after running them in Code0:
+
+1. **Basic project structure evaluation**
+   - *How Code0 was used:* `[fill in after running in Code0]`
+   - *What I verified myself:* `[fill in]`
+2. **Testing & edge-case checks**
+   - *How Code0 was used:* `[fill in after running in Code0]`
+   - *What I verified myself:* `[fill in]`
+3. **Documentation & README creation/review**
+   - *How Code0 was used:* `[fill in after running in Code0]`
+   - *What I verified myself:* `[fill in]`
+4. **Code cleanup & readability review**
+   - *How Code0 was used:* `[fill in after running in Code0]`
+   - *What I verified myself:* `[fill in]`
+
+---
+
+## 12. Known Limitations & Future Improvements
 
 **Current limitations:**
 - Text-only tickets and replies (no file attachments yet).
