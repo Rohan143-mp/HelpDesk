@@ -217,24 +217,25 @@ npm test
 
 ## 11. AI Development Experience (Code0)
 
-> **To fill in before submission:** Update each item below with notes from your actual sessions using the Code0 VS Code extension.
+### 1. Basic Project Structure Evaluation
+- **How Code0 was used:** Used Code0 to review the MERN project structure and suggest improvements in folder organization.
+- **What I verified myself:** Checked the folder structure, imports and separation of frontend and backend code.
+- **Outcome:** Improved code organization and maintainability.
 
-**Overview:** *Describe briefly how you used Code0 alongside your own review and verification (what helped most, what you adjusted manually).*
+### 2. Testing & Edge-Case Checks
+- **How Code0 was used:** Used Code0 to identify possible issues with login, ticket creation and invalid inputs.
+- **What I verified myself:** Tested API responses and different input scenarios using Postman.
+- **Outcome:** Identified potential errors and improved application reliability.
 
-Suggested tasks to log after running them in Code0:
+### 3. Documentation & README Review
+- **How Code0 was used:** Used Code0 to organize and improve the README documentation.
+- **What I verified myself:** Checked setup instructions, dependencies and environment variables.
+- **Outcome:** Made the project easier to understand and set up.
 
-1. **Basic project structure evaluation**
-   - *How Code0 was used:* `[fill in after running in Code0]`
-   - *What I verified myself:* `[fill in]`
-2. **Testing & edge-case checks**
-   - *How Code0 was used:* `[fill in after running in Code0]`
-   - *What I verified myself:* `[fill in]`
-3. **Documentation & README creation/review**
-   - *How Code0 was used:* `[fill in after running in Code0]`
-   - *What I verified myself:* `[fill in]`
-4. **Code cleanup & readability review**
-   - *How Code0 was used:* `[fill in after running in Code0]`
-   - *What I verified myself:* `[fill in]`
+### 4. Code Cleanup & Readability Review
+- **How Code0 was used:** Used Code0 to review code and suggest improvements in readability and structure.
+- **What I verified myself:** Reviewed the suggested changes and checked that existing functionality still worked.
+- **Outcome:** Improved code consistency and readability.
 
 ---
 
