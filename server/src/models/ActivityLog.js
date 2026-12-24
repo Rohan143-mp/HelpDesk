@@ -18,7 +18,7 @@ const activityLogSchema = new mongoose.Schema(
       required: true,
       enum: ACTIVITY_ACTIONS,
     },
-    // Use undefined defaults so omitted keys are not persisted as null bytes in BSON
+    // Leave optional fields undefined so MongoDB skips saving empty nulls
     field: {
       type: String,
       default: undefined,
@@ -47,9 +47,9 @@ const activityLogSchema = new mongoose.Schema(
   }
 );
 
-// Covers both user-filtered and full chronological ticket timelines
+// Speeds up both public and full ticket timelines sorted oldest-first
 activityLogSchema.index({ ticketId: 1, isInternal: 1, createdAt: 1 });
-// Covers global & dashboard recent activity feeds
+// Speeds up the recent activity feeds on dashboards
 activityLogSchema.index({ createdAt: -1 });
 
 export const ActivityLog = mongoose.model('ActivityLog', activityLogSchema);

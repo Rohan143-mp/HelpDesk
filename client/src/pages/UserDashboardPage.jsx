@@ -73,7 +73,7 @@ export default function UserDashboardPage() {
         </Link>
       </div>
 
-      {/* KPIs */}
+      {/* Summary numbers */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Total Created"
@@ -109,7 +109,7 @@ export default function UserDashboardPage() {
         />
       </div>
 
-      {/* Status Breakdown + Recent Activity */}
+      {/* Status chart and recent updates */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -136,7 +136,7 @@ export default function UserDashboardPage() {
         </div>
       </div>
 
-      {/* Recent Tickets Table */}
+      {/* Latest tickets */}
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-slate-800">
           <div>

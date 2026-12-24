@@ -62,7 +62,7 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-// ESR compound index for agent dropdowns, role filters, and user directory sorts
+// Helps load active agent dropdowns and filtered user lists quickly
 userSchema.index({ role: 1, isActive: 1, name: 1 });
 userSchema.index({ createdAt: -1 });
 

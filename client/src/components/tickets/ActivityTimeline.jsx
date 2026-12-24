@@ -82,7 +82,7 @@ export default function UnifiedTimeline({
     data: c,
   }));
 
-  // Avoid showing duplicate tiny "replied" log entry in the "all" view where the full comment card already renders
+  // In the combined view, skip the tiny "replied" log since the full message card is already right there
   const systemEvents = activityLogs
     .filter((log) => {
       if (filter === 'all') {

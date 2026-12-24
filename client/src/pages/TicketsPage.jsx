@@ -67,12 +67,12 @@ export default function TicketsPage() {
     [searchParams, setSearchParams]
   );
 
-  // Sync quick-search changes from header
+  // Keep the search box in sync when searching from the top header
   useEffect(() => {
     setSearchInput(search);
   }, [search]);
 
-  // Debounce search input
+  // Wait a moment after typing before calling the API
   useEffect(() => {
     const timer = setTimeout(() => {
       if (searchInput.trim() !== search) {
@@ -135,7 +135,7 @@ export default function TicketsPage() {
 
   return (
     <div className="space-y-5 animate-fade-in">
-      {/* Header */}
+      {/* Page title and new ticket button */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -154,7 +154,7 @@ export default function TicketsPage() {
         </Link>
       </div>
 
-      {/* Role queue tabs */}
+      {/* Quick queue filters for staff */}
       {(user.role === 'agent' || user.role === 'admin') && (
         <div className="flex flex-wrap items-center gap-2">
           {(user.role === 'agent'
@@ -203,7 +203,7 @@ export default function TicketsPage() {
         </div>
       )}
 
-      {/* Filter Toolbar */}
+      {/* Search, filters, and sort */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative sm:col-span-2">
@@ -294,7 +294,7 @@ export default function TicketsPage() {
 
       {error && <ErrorBanner message={error} onRetry={fetchTickets} />}
 
-      {/* Table Container */}
+      {/* Ticket list */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
         {loading ? (
           <LoadingSpinner label="Loading tickets..." />
@@ -330,7 +330,7 @@ export default function TicketsPage() {
           </div>
         ) : (
           <>
-            {/* Desktop table */}
+            {/* Table view on larger screens */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
@@ -434,7 +434,7 @@ export default function TicketsPage() {
               </table>
             </div>
 
-            {/* Mobile card list */}
+            {/* Stacked cards on mobile */}
             <div className="divide-y divide-slate-100 md:hidden dark:divide-slate-800">
               {tickets.map((ticket) => (
                 <Link

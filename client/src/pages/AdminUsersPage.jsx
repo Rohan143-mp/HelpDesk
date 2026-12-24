@@ -184,7 +184,7 @@ export default function AdminUsersPage() {
         </button>
       </div>
 
-      {/* Filters */}
+      {/* Search and filter controls */}
       <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-4 dark:border-slate-800 dark:bg-slate-900">
         <div className="relative sm:col-span-2">
           <FiSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -221,7 +221,7 @@ export default function AdminUsersPage() {
 
       {error && <ErrorBanner message={error} onRetry={fetchUsers} />}
 
-      {/* Table */}
+      {/* Accounts table */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
         {loading ? (
           <LoadingSpinner label="Loading accounts..." />
@@ -322,7 +322,7 @@ export default function AdminUsersPage() {
         )}
       </div>
 
-      {/* Create User Modal */}
+      {/* Modal for adding a user or agent */}
       {createOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"

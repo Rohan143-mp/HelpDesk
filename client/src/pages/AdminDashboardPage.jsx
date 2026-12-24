@@ -112,7 +112,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Primary KPIs */}
+      {/* Top summary numbers */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Total Users"
@@ -148,7 +148,7 @@ export default function AdminDashboardPage() {
         />
       </div>
 
-      {/* Secondary Performance Strip */}
+      {/* Response times and queue counts */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
@@ -193,7 +193,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Charts Row 1 */}
+      {/* Status and priority charts */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -220,7 +220,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Charts Row 2 */}
+      {/* Trend and category charts */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -247,7 +247,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Quick Assign Panel */}
+      {/* Assign waiting tickets */}
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-slate-800">
           <div>
@@ -329,7 +329,7 @@ export default function AdminDashboardPage() {
         )}
       </section>
 
-      {/* Agent Workload + Recent Activity */}
+      {/* Team workload and recent activity */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="border-b border-slate-100 px-6 py-4 dark:border-slate-800">

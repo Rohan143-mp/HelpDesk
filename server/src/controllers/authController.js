@@ -11,7 +11,7 @@ export const register = asyncHandler(async (req, res) => {
     throw new ApiError(409, 'An account with this email already exists.');
   }
 
-  // Always force role to 'user' on self-registration — never trust client input
+  // New signups always start as regular users, even if a role is sent in the body
   const user = await User.create({
     name,
     email,

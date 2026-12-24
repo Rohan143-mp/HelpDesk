@@ -11,8 +11,8 @@ const counterSchema = new mongoose.Schema(
 export const Counter = mongoose.model('Counter', counterSchema);
 
 export async function getNextTicketNumber() {
-  // Atomic aggregation-pipeline update starts cleanly at 1001 on an empty collection
-  // with zero race condition under concurrent ticket creation
+  // Bumps the counter in one atomic step (starting at 1001) so parallel
+  // ticket submissions never end up with the same HD-XXXX number
   const counter = await Counter.findOneAndUpdate(
     { _id: 'ticket' },
     [

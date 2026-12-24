@@ -58,7 +58,7 @@ export function AuthProvider({ children }) {
     try {
       await api.post('/auth/logout');
     } catch {
-      // Stateless logout continues even if network request fails
+      // Still clear local session even if the logout request fails
     }
     clearSession();
   };

@@ -221,7 +221,7 @@ export default function CreateTicketPage() {
           </div>
         </form>
 
-        {/* Priority guidance card */}
+        {/* Helpful priority guide */}
         <aside className="space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">

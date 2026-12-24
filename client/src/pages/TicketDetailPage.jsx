@@ -80,7 +80,7 @@ export default function TicketDetailPage() {
   }, [id, user.role]);
 
   useEffect(() => {
-    // Reset composer and UI states cleanly when switching between tickets
+    // Clear any open reply or edit state when moving to another ticket
     setEditing(false);
     setTimelineFilter('all');
     setReplyText('');
@@ -241,7 +241,7 @@ export default function TicketDetailPage() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Top bar */}
+      {/* Header bar with ticket ID and quick actions */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link
@@ -290,11 +290,11 @@ export default function TicketDetailPage() {
         </div>
       </div>
 
-      {/* Main 2-column grid */}
+      {/* Main content on the left, ticket details sidebar on the right */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        {/* Left: details + timeline + reply */}
+        {/* Ticket body, timeline, and reply box */}
         <div className="space-y-6 xl:col-span-2">
-          {/* Ticket summary card */}
+          {/* Title and description (or edit form) */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             {editing ? (
               <form onSubmit={handleSaveEdit} className="space-y-4">
@@ -383,7 +383,7 @@ export default function TicketDetailPage() {
             )}
           </div>
 
-          {/* Owner resolve confirmation banner */}
+          {/* Let the requester close or reopen once the ticket is resolved */}
           {canOwnerResolveAction && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
               <div className="flex items-center gap-3 text-sm text-emerald-900 dark:text-emerald-200">
@@ -416,7 +416,7 @@ export default function TicketDetailPage() {
             </div>
           )}
 
-          {/* Unified Timeline */}
+          {/* Full conversation and system history */}
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -452,7 +452,7 @@ export default function TicketDetailPage() {
             />
           </section>
 
-          {/* Reply composer */}
+          {/* Reply or internal note box */}
           <form
             onSubmit={handlePostReply}
             className={`rounded-2xl border p-5 shadow-xs transition-colors ${

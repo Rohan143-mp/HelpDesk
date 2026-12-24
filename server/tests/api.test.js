@@ -48,7 +48,7 @@ describe('HelpDesk API & RBAC Suite', () => {
       name: 'Rohan Test',
       email: 'rohan@test.com',
       password: 'Password@123',
-      role: 'admin', // Must be ignored!
+      role: 'admin', // should be ignored on signup
     });
 
     expect(res.status).toBe(201);
@@ -237,14 +237,14 @@ describe('HelpDesk API & RBAC Suite', () => {
 
     const ticketId = t1.body.ticket._id;
 
-    // Normal user cannot assign
+    // A regular user shouldn't be allowed to assign tickets
     const userAssign = await request(app)
       .patch(`/api/tickets/${ticketId}/assign`)
       .set('Authorization', `Bearer ${userToken}`)
       .send({ assignedTo: agent1._id.toString() });
     expect(userAssign.status).toBe(403);
 
-    // Admin assigns to agent1
+    // Admin assigns the ticket to agent1
     const adminAssign = await request(app)
       .patch(`/api/tickets/${ticketId}/assign`)
       .set('Authorization', `Bearer ${adminToken}`)
@@ -252,14 +252,14 @@ describe('HelpDesk API & RBAC Suite', () => {
     expect(adminAssign.status).toBe(200);
     expect(adminAssign.body.ticket.assignedTo._id).toBe(agent1._id.toString());
 
-    // Agent2 cannot steal agent1's ticket
+    // Make sure agent2 can't take over agent1's ticket
     const stealAttempt = await request(app)
       .patch(`/api/tickets/${ticketId}/assign`)
       .set('Authorization', `Bearer ${agent2Token}`)
       .send({ assignedTo: agent2._id.toString() });
     expect(stealAttempt.status).toBe(403);
 
-    // Agent1 updates status to In Progress -> Resolved
+    // Agent1 moves the ticket from In Progress to Resolved
     const inProg = await request(app)
       .patch(`/api/tickets/${ticketId}/status`)
       .set('Authorization', `Bearer ${agent1Token}`)
@@ -274,7 +274,7 @@ describe('HelpDesk API & RBAC Suite', () => {
     expect(resolved.status).toBe(200);
     expect(resolved.body.ticket.resolvedAt).toBeTruthy();
 
-    // Ticket owner can confirm close once Resolved
+    // Once resolved, the requester can close it themselves
     const ownerClose = await request(app)
       .patch(`/api/tickets/${ticketId}/status`)
       .set('Authorization', `Bearer ${userToken}`)
@@ -308,14 +308,14 @@ describe('HelpDesk API & RBAC Suite', () => {
       });
     const ticketId = t.body.ticket._id;
 
-    // User cannot post internal note
+    // Regular users aren't allowed to post staff-only notes
     const userInternalAttempt = await request(app)
       .post(`/api/tickets/${ticketId}/comments`)
       .set('Authorization', `Bearer ${userToken}`)
       .send({ message: 'Sneaky internal note', isInternal: true });
     expect(userInternalAttempt.status).toBe(403);
 
-    // Agent posts internal note and public reply
+    // Agent leaves one private note and one public reply
     await request(app)
       .post(`/api/tickets/${ticketId}/comments`)
       .set('Authorization', `Bearer ${agentToken}`)
@@ -326,13 +326,13 @@ describe('HelpDesk API & RBAC Suite', () => {
       .set('Authorization', `Bearer ${agentToken}`)
       .send({ message: 'We are looking into your webhook logs now.', isInternal: false });
 
-    // Agent sees both
+    // Staff should see both messages
     const agentComments = await request(app)
       .get(`/api/tickets/${ticketId}/comments`)
       .set('Authorization', `Bearer ${agentToken}`);
     expect(agentComments.body.comments).toHaveLength(2);
 
-    // User sees ONLY public comment (internal note and internal activity hidden!)
+    // The requester should only see the public reply and public timeline entries
     const userComments = await request(app)
       .get(`/api/tickets/${ticketId}/comments`)
       .set('Authorization', `Bearer ${userToken}`);
@@ -346,7 +346,7 @@ describe('HelpDesk API & RBAC Suite', () => {
       userDetail.body.activityLogs.some((l) => l.action === 'INTERNAL_NOTE_ADDED')
     ).toBe(false);
     expect(userDetail.body.ticket.firstResponseAt).toBeTruthy();
-    // Denormalized counters must stay hidden while commentCount reflects role permissions
+    // Raw counter fields stay private; commentCount only counts what this role can see
     expect(userDetail.body.ticket.commentCount).toBe(1);
     expect(userDetail.body.ticket.internalNoteCount).toBeUndefined();
     expect(userDetail.body.ticket.publicCommentCount).toBeUndefined();
@@ -383,7 +383,7 @@ describe('HelpDesk API & RBAC Suite', () => {
       });
     const ticketId = t.body.ticket._id;
 
-    // User2 cannot see user1's ticket in list or detail
+    // User2 shouldn't see user1's ticket in the list or open it directly
     const listRes = await request(app)
       .get('/api/tickets')
       .set('Authorization', `Bearer ${user2Token}`);
@@ -394,14 +394,14 @@ describe('HelpDesk API & RBAC Suite', () => {
       .set('Authorization', `Bearer ${user2Token}`);
     expect(detailRes.status).toBe(403);
 
-    // User1 cannot change ticket priority/status directly via PATCH
+    // User1 can't bump their own ticket's priority through PATCH
     const escalateRes = await request(app)
       .patch(`/api/tickets/${ticketId}`)
       .set('Authorization', `Bearer ${user1Token}`)
       .send({ priority: 'Critical' });
     expect(escalateRes.status).toBe(403);
 
-    // User1 cannot delete ticket (admin only)
+    // Deleting tickets is admin-only
     const deleteRes = await request(app)
       .delete(`/api/tickets/${ticketId}`)
       .set('Authorization', `Bearer ${user1Token}`);
@@ -474,7 +474,7 @@ describe('HelpDesk API & RBAC Suite', () => {
       .get('/api/tickets?search=typography')
       .set('Authorization', `Bearer ${adminToken}`);
     expect(searchRes.body.tickets).toHaveLength(1);
-    // List projection omits heavy description field to cut bandwidth
+    // List view skips the full description to keep responses light
     expect(searchRes.body.tickets[0].description).toBeUndefined();
 
     const idPrefixRes = await request(app)
@@ -523,7 +523,7 @@ describe('HelpDesk API & RBAC Suite', () => {
     expect(newAgent.status).toBe(201);
     expect(newAgent.body.user.role).toBe('agent');
 
-    // Admin deactivates agent -> agent's token is rejected immediately
+    // Deactivating the agent should block their existing token right away
     const agentLogin = await request(app).post('/api/auth/login').send({
       email: 'newagent@helpdesk.dev',
       password: 'Password@123',

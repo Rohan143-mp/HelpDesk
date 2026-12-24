@@ -29,7 +29,7 @@ function canViewTicket(user, ticket) {
 
 function formatTicketForRole(ticket, role) {
   const { publicCommentCount = 0, internalNoteCount = 0, ...rest } = ticket;
-  // Never leak internalNoteCount to standard users
+  // Keep internal note counts hidden from regular users
   return {
     ...rest,
     commentCount: role === 'user' ? publicCommentCount : publicCommentCount + internalNoteCount,

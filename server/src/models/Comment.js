@@ -30,7 +30,7 @@ const commentSchema = new mongoose.Schema(
   }
 );
 
-// Single ESR compound index covers both staff (all comments) and user (isInternal: false) timelines sorted by time
+// Works for both staff (all comments) and user (public-only) timelines sorted by time
 commentSchema.index({ ticketId: 1, isInternal: 1, createdAt: 1 });
 
 export const Comment = mongoose.model('Comment', commentSchema);

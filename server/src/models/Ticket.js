@@ -76,8 +76,8 @@ const ticketSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
-    // Denormalized atomic counters eliminate Comment $lookup/aggregate on every list query
-    // Separated so internal staff note counts are never leaked to normal users
+    // Stored right on the ticket so list views don't have to recount comments every time;
+    // split in two so users never see how many internal notes exist
     publicCommentCount: {
       type: Number,
       default: 0,
@@ -107,18 +107,18 @@ const ticketSchema = new mongoose.Schema(
   }
 );
 
-// Lean, purposeful ESR (Equality, Sort, Range) indexes — no redundant single-field duplicates
+// Compound indexes tailored to our main list and dashboard queries
 ticketSchema.index({ isArchived: 1, createdAt: -1 });
 ticketSchema.index({ isArchived: 1, createdBy: 1, updatedAt: -1 });
 ticketSchema.index({ isArchived: 1, assignedTo: 1, status: 1, priorityRank: -1, updatedAt: -1 });
 ticketSchema.index({ isArchived: 1, status: 1, priorityRank: -1, createdAt: -1 });
 ticketSchema.index({ isArchived: 1, category: 1, createdAt: -1 });
-// Compact partial index strictly covering resolved trend & SLA aggregations
+// Only indexes tickets that actually have a resolved date to keep it small
 ticketSchema.index(
   { resolvedAt: 1 },
   { partialFilterExpression: { resolvedAt: { $type: 'date' } } }
 );
-// Weighted text search index for fast keyword queries
+// Weighted text index so ticket ID and title matches rank above body text
 ticketSchema.index(
   { ticketNumber: 'text', title: 'text', description: 'text' },
   { weights: { ticketNumber: 10, title: 5, description: 1 }, name: 'ticket_text_search' }

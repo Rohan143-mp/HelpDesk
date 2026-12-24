@@ -19,7 +19,7 @@ export function createApp() {
   app.use(
     cors({
       origin(origin, callback) {
-        // Allow requests with no origin (curl, Postman, health checks)
+        // Requests without an Origin header (curl, Postman, health checks) are fine
         if (!origin) return callback(null, true);
         if (env.clientUrls.includes('*') || env.clientUrls.includes(origin)) {
           return callback(null, true);
